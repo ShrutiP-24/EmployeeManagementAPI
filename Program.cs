@@ -85,4 +85,15 @@ app.MapDelete("/api/employees/{id}", (int id) =>
     return Results.Ok("Employee deleted successfully");
 });
 
+app.MapGet("/api/employees/search/{name}", (string name) =>
+{
+    var result = employees
+        .Where(x => x.Name.Contains(
+            name,
+            StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+    return Results.Ok(result);
+});
+
 app.Run();
